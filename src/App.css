@@ -1,0 +1,85 @@
+body {
+  margin: 0;
+  overflow: hidden;
+  transition: background 1s ease;
+}
+
+.container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  transition: background 1s ease;
+}
+
+/* ================= THEMES ================= */
+
+.dark {
+  background: radial-gradient(circle, #111, #000);
+}
+
+.neon {
+  background: linear-gradient(45deg, #000428, #004e92);
+}
+
+.pastel {
+  background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+}
+
+.sunset {
+  background: linear-gradient(135deg, #ff512f, #dd2476);
+}
+
+.cyber {
+  background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+}
+
+/* ================= IMAGE BASE ================= */
+
+.floating-image {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  animation: float 6s ease-in-out infinite alternate,
+             zoom 4s ease-in-out infinite;
+  transition: all 0.6s ease;
+}
+
+/* Floating */
+@keyframes float {
+  from { transform: translateY(0px); }
+  to { transform: translateY(-30px); }
+}
+
+/* Zoom pulse */
+@keyframes zoom {
+  0%,100% { scale: 1; }
+  50% { scale: 1.2; }
+}
+
+/* ================= SHAPES ================= */
+
+.rounded {
+  border-radius: 50px;
+}
+
+.circle {
+  border-radius: 90%;
+}
+
+.blob {
+  border-radius: 100% 90% 1000% 80% / 90% 100% 90% 95%;
+}
+
+.glass {
+  border-radius: 50 px;
+  backdrop-filter: blur(50px);
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.3);
+}
+
+/* Hover glow */
+.floating-image:hover {
+  transform: scale(1.4) rotate(10deg);
+  box-shadow: 0 0 30px rgba(255,255,255,0.8);
+}
